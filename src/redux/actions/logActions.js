@@ -1,15 +1,15 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getActivityLogs = (params = {}) => async (dispatch) => {
+export const getActivityLogs = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'logs/fetchRequest' });
     
     const queryString = new URLSearchParams(params).toString();
     const url = `${API_BASE}/logs${queryString ? `?${queryString}` : ''}`;
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -25,16 +25,16 @@ export const getActivityLogs = (params = {}) => async (dispatch) => {
   }
 };
 
-export const clearLogs = (olderThan) => async (dispatch) => {
+export const clearLogs = (olderThan) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'logs/clearRequest' });
     
-    const response = await fetch(`${API_BASE}/logs/clear`, {
+    const response = await apiFetch(`${API_BASE}/logs/clear`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify({ olderThan })
-    });
+    }, getState);
 
     const data = await response.json();
 

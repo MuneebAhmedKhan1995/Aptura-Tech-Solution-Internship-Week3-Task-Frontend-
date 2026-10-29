@@ -1,4 +1,4 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
 export const loginUser = (credentials) => async (dispatch) => {
   try {
@@ -20,8 +20,6 @@ export const loginUser = (credentials) => async (dispatch) => {
       data.user.permissions = [];
     }
 
-    console.log('📥 Login Response:', data);
-
     dispatch({ type: 'auth/loginSuccess', payload: data });
     return { success: true, data };
   } catch (error) {
@@ -31,12 +29,12 @@ export const loginUser = (credentials) => async (dispatch) => {
   }
 };
 
-export const logoutUser = () => async (dispatch) => {
+export const logoutUser = () => async (dispatch, getState) => {
   try {
-    await fetch(`${API_BASE}/auth/logout`, {
+    await apiFetch(`${API_BASE}/auth/logout`, {
       method: 'POST',
       credentials: 'include'
-    });
+    }, getState);
     dispatch({ type: 'auth/logout' });
     return { success: true };
   } catch (error) {
@@ -44,11 +42,11 @@ export const logoutUser = () => async (dispatch) => {
     return { success: false, error: error.message };
   }
 };
-export const getCurrentUser = () => async (dispatch) => {
+export const getCurrentUser = () => async (dispatch, getState) => {
   try {
-    const response = await fetch(`${API_BASE}/auth/me`, {
+    const response = await apiFetch(`${API_BASE}/auth/me`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 

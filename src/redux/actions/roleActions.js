@@ -1,12 +1,12 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getRoles = () => async (dispatch) => {
+export const getRoles = () => async (dispatch, getState) => {
   try {
     dispatch({ type: 'roles/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/roles`, {
+    const response = await apiFetch(`${API_BASE}/roles`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -22,16 +22,16 @@ export const getRoles = () => async (dispatch) => {
   }
 };
 
-export const createRole = (roleData) => async (dispatch) => {
+export const createRole = (roleData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'roles/createRequest' });
     
-    const response = await fetch(`${API_BASE}/roles`, {
+    const response = await apiFetch(`${API_BASE}/roles`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(roleData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -47,16 +47,16 @@ export const createRole = (roleData) => async (dispatch) => {
   }
 };
 
-export const updateRole = (id, roleData) => async (dispatch) => {
+export const updateRole = (id, roleData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'roles/updateRequest' });
     
-    const response = await fetch(`${API_BASE}/roles/${id}`, {
+    const response = await apiFetch(`${API_BASE}/roles/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(roleData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -72,14 +72,14 @@ export const updateRole = (id, roleData) => async (dispatch) => {
   }
 };
 
-export const deleteRole = (id) => async (dispatch) => {
+export const deleteRole = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'roles/deleteRequest' });
     
-    const response = await fetch(`${API_BASE}/roles/${id}`, {
+    const response = await apiFetch(`${API_BASE}/roles/${id}`, {
       method: 'DELETE',
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 

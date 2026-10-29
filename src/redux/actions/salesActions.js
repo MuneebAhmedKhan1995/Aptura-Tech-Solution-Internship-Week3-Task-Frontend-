@@ -1,15 +1,15 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getSales = (params = {}) => async (dispatch) => {
+export const getSales = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'sales/fetchRequest' });
     
     const queryString = new URLSearchParams(params).toString();
     const url = `${API_BASE}/sales${queryString ? `?${queryString}` : ''}`;
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -25,13 +25,13 @@ export const getSales = (params = {}) => async (dispatch) => {
   }
 };
 
-export const getSaleById = (id) => async (dispatch) => {
+export const getSaleById = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'sales/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/sales/${id}`, {
+    const response = await apiFetch(`${API_BASE}/sales/${id}`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -47,16 +47,16 @@ export const getSaleById = (id) => async (dispatch) => {
   }
 };
 
-export const createSale = (saleData) => async (dispatch) => {
+export const createSale = (saleData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'sales/createRequest' });
     
-    const response = await fetch(`${API_BASE}/sales`, {
+    const response = await apiFetch(`${API_BASE}/sales`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(saleData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -74,16 +74,16 @@ export const createSale = (saleData) => async (dispatch) => {
 
 
 
-export const updateSaleStatus = (id, status) => async (dispatch) => {
+export const updateSaleStatus = (id, status) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'sales/updateRequest' });
     
-    const response = await fetch(`${API_BASE}/sales/${id}/status`, {
+    const response = await apiFetch(`${API_BASE}/sales/${id}/status`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify({ paymentStatus: status })
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -98,14 +98,14 @@ export const updateSaleStatus = (id, status) => async (dispatch) => {
     return { success: false, error: error.message };
   }
 };
-export const deleteSale = (id) => async (dispatch) => {
+export const deleteSale = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'sales/deleteRequest' });
     
-    const response = await fetch(`${API_BASE}/sales/${id}`, {
+    const response = await apiFetch(`${API_BASE}/sales/${id}`, {
       method: 'DELETE',
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 

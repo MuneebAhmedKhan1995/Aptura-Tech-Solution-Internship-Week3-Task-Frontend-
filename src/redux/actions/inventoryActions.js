@@ -1,15 +1,15 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getInventory = (params = {}) => async (dispatch) => {
+export const getInventory = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'inventory/fetchRequest' });
     
     const queryString = new URLSearchParams(params).toString();
     const url = `${API_BASE}/inventory${queryString ? `?${queryString}` : ''}`;
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -25,13 +25,13 @@ export const getInventory = (params = {}) => async (dispatch) => {
   }
 };
 
-export const getInventoryById = (id) => async (dispatch) => {
+export const getInventoryById = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'inventory/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/inventory/${id}`, {
+    const response = await apiFetch(`${API_BASE}/inventory/${id}`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -47,16 +47,16 @@ export const getInventoryById = (id) => async (dispatch) => {
   }
 };
 
-export const createInventoryItem = (itemData) => async (dispatch) => {
+export const createInventoryItem = (itemData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'inventory/createRequest' });
     
-    const response = await fetch(`${API_BASE}/inventory`, {
+    const response = await apiFetch(`${API_BASE}/inventory`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(itemData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -72,16 +72,16 @@ export const createInventoryItem = (itemData) => async (dispatch) => {
   }
 };
 
-export const updateInventoryItem = (id, itemData) => async (dispatch) => {
+export const updateInventoryItem = (id, itemData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'inventory/updateRequest' });
     
-    const response = await fetch(`${API_BASE}/inventory/${id}`, {
+    const response = await apiFetch(`${API_BASE}/inventory/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(itemData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -97,14 +97,14 @@ export const updateInventoryItem = (id, itemData) => async (dispatch) => {
   }
 };
 
-export const deleteInventoryItem = (id) => async (dispatch) => {
+export const deleteInventoryItem = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'inventory/deleteRequest' });
     
-    const response = await fetch(`${API_BASE}/inventory/${id}`, {
+    const response = await apiFetch(`${API_BASE}/inventory/${id}`, {
       method: 'DELETE',
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 

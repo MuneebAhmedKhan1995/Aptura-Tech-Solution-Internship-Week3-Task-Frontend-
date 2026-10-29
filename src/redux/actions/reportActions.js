@@ -1,7 +1,7 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
 
-export const getSalesReport = (params = {}) => async (dispatch) => {
+export const getSalesReport = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'reports/fetchRequest' });
     
@@ -10,9 +10,9 @@ export const getSalesReport = (params = {}) => async (dispatch) => {
     
     console.log('📤 Fetching sales report:', url);
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -30,13 +30,13 @@ export const getSalesReport = (params = {}) => async (dispatch) => {
   }
 };
 
-export const getInventoryReport = () => async (dispatch) => {
+export const getInventoryReport = () => async (dispatch, getState) => {
   try {
     dispatch({ type: 'reports/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/reports/inventory`, {
+    const response = await apiFetch(`${API_BASE}/reports/inventory`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -53,16 +53,16 @@ export const getInventoryReport = () => async (dispatch) => {
   }
 };
 
-export const getEmployeeReport = (params = {}) => async (dispatch) => {
+export const getEmployeeReport = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'reports/fetchRequest' });
     
     const queryString = new URLSearchParams(params).toString();
     const url = `${API_BASE}/reports/employees${queryString ? `?${queryString}` : ''}`;
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -81,7 +81,7 @@ export const getEmployeeReport = (params = {}) => async (dispatch) => {
 };
 
 
-export const exportReport = (type, format, params = {}) => async (dispatch) => {
+export const exportReport = (type, format, params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'reports/exportRequest' });
     
@@ -90,9 +90,9 @@ export const exportReport = (type, format, params = {}) => async (dispatch) => {
     
     console.log('📤 Exporting report:', url);
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     if (!response.ok) {
       const data = await response.json();

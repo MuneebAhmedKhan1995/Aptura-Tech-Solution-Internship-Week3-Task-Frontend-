@@ -1,12 +1,12 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getUsers = () => async (dispatch) => {
+export const getUsers = () => async (dispatch, getState) => {
   try {
     dispatch({ type: 'users/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/users`, {
+    const response = await apiFetch(`${API_BASE}/users`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -22,13 +22,13 @@ export const getUsers = () => async (dispatch) => {
   }
 };
 
-export const getUserById = (id) => async (dispatch) => {
+export const getUserById = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'users/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/users/${id}`, {
+    const response = await apiFetch(`${API_BASE}/users/${id}`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -44,16 +44,16 @@ export const getUserById = (id) => async (dispatch) => {
   }
 };
 
-export const createUser = (userData) => async (dispatch) => {
+export const createUser = (userData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'users/createRequest' });
     
-    const response = await fetch(`${API_BASE}/users`, {
+    const response = await apiFetch(`${API_BASE}/users`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(userData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -69,16 +69,16 @@ export const createUser = (userData) => async (dispatch) => {
   }
 };
 
-export const updateUser = (id, userData) => async (dispatch) => {
+export const updateUser = (id, userData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'users/updateRequest' });
     
-    const response = await fetch(`${API_BASE}/users/${id}`, {
+    const response = await apiFetch(`${API_BASE}/users/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(userData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -94,14 +94,14 @@ export const updateUser = (id, userData) => async (dispatch) => {
   }
 };
 
-export const deleteUser = (id) => async (dispatch) => {
+export const deleteUser = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'users/deleteRequest' });
     
-    const response = await fetch(`${API_BASE}/users/${id}`, {
+    const response = await apiFetch(`${API_BASE}/users/${id}`, {
       method: 'DELETE',
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 

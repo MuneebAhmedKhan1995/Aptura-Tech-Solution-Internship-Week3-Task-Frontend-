@@ -1,15 +1,15 @@
-const API_BASE = 'https://aptura-tech-solution-internship.vercel.app/api';
+import { API_BASE, apiFetch } from './api';
 
-export const getEmployees = (params = {}) => async (dispatch) => {
+export const getEmployees = (params = {}) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'employees/fetchRequest' });
     
     const queryString = new URLSearchParams(params).toString();
     const url = `${API_BASE}/employees${queryString ? `?${queryString}` : ''}`;
     
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -25,13 +25,13 @@ export const getEmployees = (params = {}) => async (dispatch) => {
   }
 };
 
-export const getEmployeeById = (id) => async (dispatch) => {
+export const getEmployeeById = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'employees/fetchRequest' });
     
-    const response = await fetch(`${API_BASE}/employees/${id}`, {
+    const response = await apiFetch(`${API_BASE}/employees/${id}`, {
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -47,16 +47,16 @@ export const getEmployeeById = (id) => async (dispatch) => {
   }
 };
 
-export const createEmployee = (employeeData) => async (dispatch) => {
+export const createEmployee = (employeeData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'employees/createRequest' });
     
-    const response = await fetch(`${API_BASE}/employees`, {
+    const response = await apiFetch(`${API_BASE}/employees`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(employeeData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -72,16 +72,16 @@ export const createEmployee = (employeeData) => async (dispatch) => {
   }
 };
 
-export const updateEmployee = (id, employeeData) => async (dispatch) => {
+export const updateEmployee = (id, employeeData) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'employees/updateRequest' });
     
-    const response = await fetch(`${API_BASE}/employees/${id}`, {
+    const response = await apiFetch(`${API_BASE}/employees/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
       body: JSON.stringify(employeeData)
-    });
+    }, getState);
 
     const data = await response.json();
 
@@ -96,14 +96,14 @@ export const updateEmployee = (id, employeeData) => async (dispatch) => {
     return { success: false, error: error.message };
   }
 };
-export const deleteEmployee = (id) => async (dispatch) => {
+export const deleteEmployee = (id) => async (dispatch, getState) => {
   try {
     dispatch({ type: 'employees/deleteRequest' });
     
-    const response = await fetch(`${API_BASE}/employees/${id}`, {
+    const response = await apiFetch(`${API_BASE}/employees/${id}`, {
       method: 'DELETE',
       credentials: 'include'
-    });
+    }, getState);
 
     const data = await response.json();
 
